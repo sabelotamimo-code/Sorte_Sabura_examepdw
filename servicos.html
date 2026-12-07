@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moztrans - Serviços e Reservas</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <!-- Cabeçalho: logótipo e menu de navegação -->
+  <header class="topo">
+    <a href="index.html" class="marca"><img src="img/logo.png" alt="Logótipo do site Moztrans: autocarro com o mapa de Moçambique" width="150" height="75"></a>
+    <button id="btnMenu" class="btn-menu" type="button">&#9776;</button>
+    <nav id="menu">
+      <a href="index.html" >Início</a>
+      <a href="sobre.html" >Sobre nós</a>
+      <a href="servicos.html" class="ativo">Serviços</a>
+      <a href="contacto.html" >Contacto</a>
+    </nav>
+  </header>
+  <!-- Conteúdo principal da página -->
+  <main>
+    <section class="secao">
+      <p class="etiqueta-az">Rotas mais viajadas</p>
+      <h1 id="tituloCompanhia">Partidas populares nesta rede</h1>
+      <h2>1. Escolha a companhia</h2>
+      <div id="botoesCompanhia" class="botoes"></div>
+      <h2>2. Filtre a rota</h2>
+      <div class="filtros">
+        <label for="fOrigem">Origem:</label>
+        <select id="fOrigem"></select>
+        <label for="fDestino">Destino:</label>
+        <select id="fDestino"></select>
+      </div>
+      <p id="contagem"></p>
+      <div id="listaPartidas" class="partidas"></div>
+      <div id="reserva" class="reserva">
+        <h2>3. A sua reserva</h2>
+        <p id="textoReserva"></p>
+        <label for="numPass">Passageiros:</label>
+        <input type="number" id="numPass" value="1" min="1" max="10">
+        <p>Escolha os lugares no mapa (cada autocarro tem 61 lugares):</p>
+        <p class="legenda"><span class="amostra livre"></span>Livre <span class="amostra escolhido"></span>Escolhido <span class="amostra ocupado"></span>Ocupado</p>
+        <div id="mapaLugares" class="mapa"></div>
+        <p id="msgLugar" class="erro"></p>
+        <p id="lugaresEscolhidos"></p>
+        <h3>Dados do titular do bilhete</h3>
+        <div id="dadosBilhete" class="formulario">
+          <div class="campo"><label for="bNome">Nome completo</label>
+            <input type="text" id="bNome" placeholder="Nome e apelido"><span class="erro" id="erroBNome"></span></div>
+          <div class="campo"><label for="bTipoDoc">Documento de identificação</label>
+            <select id="bTipoDoc"><option value="BI">Bilhete de Identidade (BI)</option><option value="DIRE">DIRE</option></select></div>
+          <div class="campo"><label for="bDoc">Número do documento</label>
+            <input type="text" id="bDoc" placeholder="110100123456A"><span class="erro" id="erroBDoc"></span></div>
+          <div class="campo"><label for="bContacto">O seu contacto</label>
+            <input type="tel" id="bContacto" placeholder="841234567"><span class="erro" id="erroBContacto"></span></div>
+          <div class="campo"><label for="bParente">Contacto de um parente</label>
+            <input type="tel" id="bParente" placeholder="821234567"><span class="erro" id="erroBParente"></span></div>
+          <div class="campo"><label for="bBagagem">Peso da bagagem (kg): até 20 kg sem custo, cada kg a mais custa 100 MT</label>
+            <input type="number" id="bBagagem" min="0" max="100" step="0.1" placeholder="ex.: 22,5"><span class="erro" id="erroBBagagem"></span></div>
+        </div>
+        <p id="avisoBagagem" class="aviso"></p>
+        <p id="totalReserva" class="total"></p>
+        <button type="button" id="btnConfirmar">Confirmar reserva</button>
+        <p id="msgReserva"></p>
+        <div id="bilhete" class="bilhete">
+          <h3>Bilhete de reserva</h3>
+          <ul>
+            <li><strong>Código da reserva:</strong> <span id="tCodigo"></span></li>
+            <li><strong>Nome:</strong> <span id="tNome"></span></li>
+            <li><strong>Documento:</strong> <span id="tDoc"></span></li>
+            <li><strong>Contacto:</strong> <span id="tContacto"></span></li>
+            <li><strong>Contacto do parente:</strong> <span id="tParente"></span></li>
+            <li><strong>Companhia:</strong> <span id="tCompanhia"></span></li>
+            <li><strong>Rota:</strong> <span id="tRota"></span></li>
+            <li><strong>Data e hora:</strong> <span id="tData"></span></li>
+            <li><strong>Duração:</strong> <span id="tDuracao"></span></li>
+            <li><strong>Número do(s) lugar(es):</strong> <span id="tLugares"></span></li>
+            <li><strong>Passageiros:</strong> <span id="tPassageiros"></span></li>
+            <li><strong>Bagagem:</strong> <span id="tBagagem"></span></li>
+            <li><strong>Total pago:</strong> <span id="tTotal"></span></li>
+          </ul>
+          <button type="button" id="btnPdf">Baixar bilhete em PDF</button>
+        </div>
+      </div>
+      <h2 id="precos">Tabela de preços por rota</h2>
+      <div class="rolagem">
+      <table>
+        <thead><tr><th>Companhia</th><th>Origem</th><th>Destino</th><th>Duração</th><th>Preço por pessoa</th></tr></thead>
+        <tbody id="corpoPrecos"></tbody>
+      </table>
+      </div>
+      <h2 id="politicas">Políticas da companhia</h2>
+      <div id="conteudoPoliticas"></div>
+      <p class="nota">Preços, horários e lugares de exemplo, para fins académicos. <button type="button" id="btnRepor" class="link">Repor lugares (demonstração)</button></p>
+    </section>
+  </main>
+  <!-- Rodapé: operadores, contactos e políticas -->
+  <footer class="rodape">
+    <section class="operadores">
+      <p class="etiqueta">Operadores rodoviários</p>
+      <h2>Viaje com operadores de confiança</h2>
+      <div class="logos">
+        <a class="logo-op" href="servicos.html?companhia=Nagi+Investimento"><img src="img/logo-nagi.png" alt="Logótipo da Nagi Investimentos: autocarro vermelho num círculo" width="84" height="84"></a>
+        <a class="logo-op" href="servicos.html?companhia=JM+Transporte">JM Transporte</a>
+        <a class="logo-op" href="servicos.html?companhia=Yida+Transporte"><img src="img/yida.jpg" alt="Dois autocarros azuis da Yida Transporte" width="114" height="84"></a>
+        <a class="logo-op" href="servicos.html?companhia=Khurula+%26+Rios"><img src="img/logo-khurula.png" alt="Logótipo da Khurula &amp; Rios: pomba, montanha e rio ao pôr do sol" width="94" height="84"></a>
+      </div>
+      <p class="etiqueta">Informação de contacto</p>
+      <p><a href="tel:+258840000000">258840000000</a></p>
+      <p><a href="mailto:contacto@moztrans.co.mz">contacto@moztrans.co.mz</a></p>
+      <p class="etiqueta">Sobre este serviço</p>
+      <p>Reserve a sua viagem com as companhias da Moztrans e receba o seu bilhete digitalmente.</p>
+      <p><a href="contacto.html">Pedir cancelamento</a> <a href="contacto.html">Pedir remarcação</a> <a href="servicos.html#politicas">Políticas das companhias</a></p>
+    </section>
+    <p class="direitos">&copy; 2026 Moztrans · Bilhetes rodoviários em Moçambique · Programação de Design Web</p>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
