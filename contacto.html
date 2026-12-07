@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moztrans - Contacto</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <!-- Cabeçalho: logótipo e menu de navegação -->
+  <header class="topo">
+    <a href="index.html" class="marca"><img src="img/logo.png" alt="Logótipo do site Moztrans: autocarro com o mapa de Moçambique" width="150" height="75"></a>
+    <button id="btnMenu" class="btn-menu" type="button">&#9776;</button>
+    <nav id="menu">
+      <a href="index.html" >Início</a>
+      <a href="sobre.html" >Sobre nós</a>
+      <a href="servicos.html" >Serviços</a>
+      <a href="contacto.html" class="ativo">Contacto</a>
+    </nav>
+  </header>
+  <!-- Conteúdo principal da página -->
+  <main>
+    <section class="secao">
+      <h1>Contacto</h1>
+      <h2>Os nossos contactos</h2>
+      <ul>
+        <li><strong>Telefone:</strong> <a href="tel:+258840000000">258840000000</a></li>
+        <li><strong>Email:</strong> <a href="mailto:contacto@moztrans.co.mz">contacto@moztrans.co.mz</a></li>
+        <li><strong>Endereço:</strong> Beira,<br>Moçambique</li>
+        <li><strong>Horário:</strong> segunda a sábado, das 7h às 18h</li>
+      </ul>
+      <hr>
+      <h2>Envie-nos uma mensagem</h2>
+      <p id="sucesso" class="sucesso"></p>
+      <form id="formContacto" class="formulario" action="contacto.html" method="get" novalidate>
+        <div class="campo"><label for="nome">Nome completo</label>
+          <input type="text" id="nome" name="nome" required placeholder="O seu nome"><span class="erro" id="erroNome"></span></div>
+        <div class="campo"><label for="email">Email</label>
+          <input type="email" id="email" name="email" required placeholder="nome@exemplo.com"><span class="erro" id="erroEmail"></span></div>
+        <div class="campo"><label for="telefone">Telefone (9 dígitos)</label>
+          <input type="tel" id="telefone" name="telefone" required placeholder="841234567"><span class="erro" id="erroTelefone"></span></div>
+        <div class="campo"><label for="companhia">Companhia</label>
+          <select id="companhia" name="companhia" required>
+            <option value="">Escolha...</option>
+            <option>Nagi Investimento</option><option>JM Transporte</option><option>Yida Transporte</option><option>Khurula &amp; Rios</option>
+          </select><span class="erro" id="erroCompanhia"></span></div>
+        <div class="campo"><label for="dataViagem">Data da viagem</label>
+          <input type="date" id="dataViagem" name="dataViagem" required><span class="erro" id="erroData"></span></div>
+        <div class="campo"><label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" required rows="4"></textarea><span class="erro" id="erroMensagem"></span></div>
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+  <!-- Rodapé: operadores, contactos e políticas -->
+  <footer class="rodape">
+    <section class="operadores">
+      <p class="etiqueta">Operadores rodoviários</p>
+      <h2>Viaje com operadores de confiança</h2>
+      <div class="logos">
+        <a class="logo-op" href="servicos.html?companhia=Nagi+Investimento"><img src="img/logo-nagi.png" alt="Logótipo da Nagi Investimentos: autocarro vermelho num círculo" width="84" height="84"></a>
+        <a class="logo-op" href="servicos.html?companhia=JM+Transporte">JM Transporte</a>
+        <a class="logo-op" href="servicos.html?companhia=Yida+Transporte"><img src="img/yida.jpg" alt="Dois autocarros azuis da Yida Transporte" width="114" height="84"></a>
+        <a class="logo-op" href="servicos.html?companhia=Khurula+%26+Rios"><img src="img/logo-khurula.png" alt="Logótipo da Khurula &amp; Rios: pomba, montanha e rio ao pôr do sol" width="94" height="84"></a>
+      </div>
+      <p class="etiqueta">Informação de contacto</p>
+      <p><a href="tel:+258840000000">258840000000</a></p>
+      <p><a href="mailto:contacto@moztrans.co.mz">contacto@moztrans.co.mz</a></p>
+      <p class="etiqueta">Sobre este serviço</p>
+      <p>Reserve a sua viagem com as companhias da Moztrans e receba o seu bilhete digitalmente.</p>
+      <p><a href="contacto.html">Pedir cancelamento</a> <a href="contacto.html">Pedir remarcação</a> <a href="servicos.html#politicas">Políticas das companhias</a></p>
+    </section>
+    <p class="direitos">&copy; 2026 Moztrans · Bilhetes rodoviários em Moçambique · Programação de Design Web</p>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
