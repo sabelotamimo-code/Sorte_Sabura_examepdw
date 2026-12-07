@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moztrans - Início</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <!-- Cabeçalho: logótipo e menu de navegação -->
+  <header class="topo">
+    <a href="index.html" class="marca"><img src="img/logo.png" alt="Logótipo do site Moztrans: autocarro com o mapa de Moçambique" width="150" height="75"></a>
+    <button id="btnMenu" class="btn-menu" type="button">&#9776;</button>
+    <nav id="menu">
+      <a href="index.html" class="ativo">Início</a>
+      <a href="sobre.html" >Sobre nós</a>
+      <a href="servicos.html" >Serviços</a>
+      <a href="contacto.html" >Contacto</a>
+    </nav>
+  </header>
+  <!-- Conteúdo principal da página -->
+  <main>
+    <section class="hero">
+      <h1>Para onde vai?</h1>
+      <p>Compre bilhetes rodoviários e reserve facilmente a sua próxima viagem em Moçambique.</p>
+      <form id="formPesquisa" class="pesquisa" action="servicos.html" method="get">
+        <div class="campo"><label for="origem">Origem</label>
+          <select id="origem" name="origem"></select></div>
+        <div class="campo"><label for="destino">Destino</label>
+          <select id="destino" name="destino"></select></div>
+        <div class="campo"><label for="data">Data</label>
+          <input type="date" id="data" name="data"></div>
+        <div class="campo"><label for="passageiros">Passageiros</label>
+          <input type="number" id="passageiros" name="passageiros" value="1" min="1" max="10"></div>
+        <button type="submit" id="btnPesquisar">Pesquisar</button>
+        <p id="erroPesquisa" class="erro"></p>
+      </form>
+    </section>
+
+    <section class="secao" id="companhias">
+      <h2>Escolha a sua companhia</h2>
+      <p>Clique numa companhia para ver as suas partidas.</p>
+      <div class="grelha">
+        <a class="cartao companhia" href="servicos.html?companhia=Nagi+Investimento"><h3>Nagi Investimento</h3><p>Rotas Sul e Centro</p></a>
+        <a class="cartao companhia" href="servicos.html?companhia=JM+Transporte"><h3>JM Transporte</h3><p>Rotas Sul e Centro</p></a>
+        <a class="cartao companhia" href="servicos.html?companhia=Yida+Transporte"><h3>Yida Transporte</h3><p>Rotas Centro e Norte</p></a>
+        <a class="cartao companhia" href="servicos.html?companhia=Khurula+%26+Rios"><h3>Khurula &amp; Rios</h3><p>Sul, Centro e Norte</p></a>
+      </div>
+    </section>
+
+    <section class="secao claro">
+      <h2>Porque reservar connosco</h2>
+      <ul class="vantagens">
+        <li><strong>Rotas de confiança:</strong> partidas, operadores e lugares num só lugar.</li>
+        <li><strong>Apoio na reserva:</strong> da pesquisa ao bilhete com contexto claro.</li>
+        <li><strong>Viagem clara:</strong> veja o preço total antes de finalizar.</li>
+      </ul>
+      <h3>Como reservar</h3>
+      <ol>
+        <li>Escolha a companhia.</li>
+        <li>Escolha a rota e o lugar no autocarro.</li>
+        <li>Preencha os seus dados.</li>
+        <li>Confirme a reserva.</li>
+      </ol>
+      <div class="grelha duas">
+        <img src="img/autocarro.svg" alt="Autocarro amarelo de passageiros numa estrada">
+        <img class="mapa-img" src="img/mapa.png" alt="Mapa de Moçambique com a bandeira nacional" width="340" height="340">
+      </div>
+    </section>
+  </main>
+  <!-- Rodapé: operadores, contactos e políticas -->
+  <footer class="rodape">
+    <section class="operadores">
+      <p class="etiqueta">Operadores rodoviários</p>
+      <h2>Viaje com operadores de confiança</h2>
+      <div class="logos">
+        <a class="logo-op" href="servicos.html?companhia=Nagi+Investimento"><img src="img/logo-nagi.png" alt="Logótipo da Nagi Investimentos: autocarro vermelho num círculo" width="84" height="84"></a>
+        <a class="logo-op" href="servicos.html?companhia=JM+Transporte">JM Transporte</a>
+        <a class="logo-op" href="servicos.html?companhia=Yida+Transporte"><img src="img/yida.jpg" alt="Dois autocarros azuis da Yida Transporte" width="114" height="84"></a>
+        <a class="logo-op" href="servicos.html?companhia=Khurula+%26+Rios"><img src="img/logo-khurula.png" alt="Logótipo da Khurula &amp; Rios: pomba, montanha e rio ao pôr do sol" width="94" height="84"></a>
+      </div>
+      <p class="etiqueta">Informação de contacto</p>
+      <p><a href="tel:+258840000000">258840000000</a></p>
+      <p><a href="mailto:contacto@moztrans.co.mz">contacto@moztrans.co.mz</a></p>
+      <p class="etiqueta">Sobre este serviço</p>
+      <p>Reserve a sua viagem com as companhias da Moztrans e receba o seu bilhete digitalmente.</p>
+      <p><a href="contacto.html">Pedir cancelamento</a> <a href="contacto.html">Pedir remarcação</a> <a href="servicos.html#politicas">Políticas das companhias</a></p>
+    </section>
+    <p class="direitos">&copy; 2026 Moztrans · Bilhetes rodoviários em Moçambique · Programação de Design Web</p>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
