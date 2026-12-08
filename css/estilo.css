@@ -1,0 +1,154 @@
+/* ==========================================================
+   Moztrans - estilo.css
+   Paleta (tirada do logótipo):
+   azul-marinho #0b1f4d | azul escuro #02122f | vermelho #d7040e
+   amarelo #fdc300 | verde #036434 | fundo claro #f3f5fb
+   Índice: 1 Base · 2 Cabeçalho · 3 Início · 4 Secções e cartões
+           5 Tabelas · 6 Serviços · 7 Formulários · 8 Políticas
+           9 Rodapé · 10 Efeitos do rato · 11 Telemóvel (@media)
+   ========================================================== */
+
+/* 1. Base */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, Helvetica, sans-serif; color: #1a2238; line-height: 1.5; background-color: #ffffff; }
+img { max-width: 100%; height: auto; border-radius: 12px; }
+a { color: #0b1f4d; }
+h2 { margin: 20px 0 10px; color: #0b1f4d; }
+ul { margin: 10px 0 10px 24px; }
+ol { margin: 10px 0 10px 24px; }
+hr { margin: 24px 0; border: 1px solid #d3d9ec; }
+figcaption { font-size: 14px; color: #666666; margin-top: 6px; }
+button { background-color: #d7040e; color: #ffffff; border: none; border-radius: 30px; padding: 14px 24px; font-size: 18px; font-weight: bold; cursor: pointer; transition: background-color 0.3s; }
+
+/* 2. Cabeçalho e menu */
+.topo { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background-color: #0b1f4d; border-bottom: 5px solid #fdc300; position: relative; }
+.marca { display: flex; align-items: center; text-decoration: none; }
+.marca img { height: 80px; width: auto; border-radius: 12px; background-color: #ffffff; padding: 4px 10px; }
+nav { display: flex; gap: 20px; }
+nav a { color: #ffffff; text-decoration: none; padding: 8px 12px; border-radius: 20px; }
+nav a.ativo { border-bottom: 3px solid #fdc300; }
+.btn-menu { display: none; background: none; border: none; color: #ffffff; font-size: 32px; cursor: pointer; padding: 0 8px; }
+
+/* 3. Início: título e pesquisa */
+.hero { background-color: #0b1f4d; color: #ffffff; padding: 40px 20px 50px; }
+.hero h1 { font-size: 44px; margin-bottom: 10px; text-shadow: 2px 2px 4px #02122f; }
+.hero > p { margin-bottom: 24px; font-size: 18px; }
+.pesquisa { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; max-width: 1000px; }
+#btnPesquisar { grid-column: 1 / -1; }
+.hero .erro { color: #ffd0d3; grid-column: 1 / -1; }
+
+/* 4. Secções e cartões */
+.secao { padding: 40px 20px; max-width: 1000px; margin: 0 auto; }
+.secao.claro { max-width: none; background-color: #f3f5fb; }
+.secao.claro > * { max-width: 960px; margin-left: auto; margin-right: auto; }
+.grelha { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 16px; }
+.grelha.duas { grid-template-columns: repeat(2, 1fr); }
+.cartao { display: block; padding: 20px; border: 2px solid #0b1f4d; border-radius: 16px; text-decoration: none; color: #1a2238; background-color: #ffffff; transition: transform 0.3s, box-shadow 0.3s; }
+figure { margin: 20px 0 0 0; }
+.fig { width: 420px; max-width: 100%; }
+.mapa-img { max-width: 340px; justify-self: center; }
+
+/* 5. Tabelas */
+.rolagem { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+th, td { border: 1px solid #d3d9ec; padding: 10px; text-align: left; }
+thead { background-color: #0b1f4d; color: #ffffff; }
+
+/* 6. Serviços: companhias, partidas, mapa de lugares e reserva */
+.etiqueta-az { letter-spacing: 4px; text-transform: uppercase; font-weight: bold; font-size: 14px; color: #d7040e; }
+.botoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.botoes button { background-color: #ffffff; color: #0b1f4d; border: 2px solid #0b1f4d; padding: 10px 18px; font-size: 15px; }
+.filtros { display: flex; gap: 12px; flex-wrap: wrap; }
+.filtros label { font-weight: bold; align-self: center; }
+.filtros select { padding: 10px; border-radius: 10px; border: 2px solid #0b1f4d; font-size: 16px; }
+
+.partidas { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 16px; }
+.partida { border: 2px solid #d3d9ec; border-top: 6px solid #d7040e; border-radius: 28px; padding: 24px; background-color: #ffffff; box-shadow: 0 8px 24px rgba(11, 31, 77, 0.10); transition: transform 0.3s; }
+.cab-cartao { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.data { letter-spacing: 3px; font-size: 13px; font-weight: bold; color: #0b1f4d; }
+.lugares { background-color: #fff4c2; color: #7a5a00; border-radius: 30px; padding: 8px 14px; font-weight: bold; font-size: 14px; text-align: center; }
+.lugares.esgotado { background-color: #fde8e8; color: #d7040e; }
+.partida h3 { font-size: 28px; margin: 16px 0 4px; color: #0b1f4d; }
+.companhia-nome { color: #d7040e; font-weight: bold; }
+.duracao { color: #444444; margin: 12px 0 16px; }
+.rodape-cartao { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.preco { font-size: 22px; font-weight: bold; color: #0b1f4d; }
+button.pesquisar-rota { background: none; color: #d7040e; padding: 0; font-size: 16px; border-radius: 0; }
+
+.reserva { margin-top: 24px; padding: 20px; border: 2px solid #fdc300; border-radius: 16px; background-color: #fffbe6; }
+.reserva h3 { color: #0b1f4d; margin: 16px 0 8px; }
+.reserva input { padding: 6px; width: 70px; margin: 0 10px; }
+.reserva .formulario input, .reserva .formulario select { width: 100%; margin: 0; }
+.reserva .formulario .campo input { padding: 6px 0; }
+.legenda { margin: 8px 0; }
+.amostra { display: inline-block; width: 18px; height: 18px; border-radius: 4px; border: 2px solid #0b1f4d; vertical-align: middle; margin: 0 6px 0 14px; }
+.amostra.escolhido { background-color: #036434; border-color: #036434; }
+.amostra.ocupado { background-color: #d7040e; border-color: #d7040e; }
+.mapa { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 8px; max-width: 520px; margin: 12px 0; }
+.mapa .lugar { padding: 8px 0; font-size: 14px; border-radius: 8px; border: 2px solid #0b1f4d; background-color: #ffffff; color: #0b1f4d; cursor: pointer; font-weight: bold; }
+.mapa .lugar.escolhido, .mapa .lugar.escolhido:hover { background-color: #036434; border-color: #036434; color: #ffffff; }
+.mapa .lugar.ocupado, .mapa .lugar.ocupado:hover { background-color: #d7040e; border-color: #d7040e; color: #ffffff; cursor: not-allowed; text-decoration: line-through; }
+.total { font-size: 22px; font-weight: bold; margin: 12px 0; color: #0b1f4d; }
+.aviso { color: #7a5a00; font-weight: bold; min-height: 20px; margin-top: 10px; }
+#msgReserva { margin-top: 12px; }
+#reserva { display: none; }
+.nota { margin-top: 20px; font-size: 13px; color: #666666; }
+button.link { background: none; color: #0b1f4d; padding: 0; font-size: 13px; border-radius: 0; font-weight: normal; text-decoration: underline; }
+
+.bilhete { margin-top: 16px; padding: 16px 20px; border: 2px dashed #0b1f4d; border-left: 8px solid #d7040e; border-radius: 16px; background-color: #ffffff; }
+.bilhete ul { list-style: none; margin: 8px 0 16px 0; }
+.bilhete li { margin-bottom: 6px; }
+#bilhete { display: none; }
+
+/* 7. Formulários */
+.campo { background-color: #ffffff; color: #1a2238; border-radius: 20px; padding: 12px 18px; display: flex; flex-direction: column; }
+.campo label { font-weight: bold; font-size: 14px; color: #4a5578; }
+.campo input, .campo select, .campo textarea { border: none; outline: none; font-size: 16px; padding: 6px 0; font-family: inherit; background: transparent; }
+.formulario { display: grid; gap: 14px; max-width: 600px; margin-top: 16px; }
+.formulario .campo { border: 2px solid #d3d9ec; border-radius: 12px; }
+.erro { color: #d7040e; font-size: 14px; min-height: 18px; }
+.sucesso { background-color: #e3f4ea; color: #036434; padding: 14px; border-radius: 10px; font-weight: bold; }
+#sucesso { display: none; }
+
+/* 8. Políticas das companhias */
+.politica-card { border: 2px solid #0b1f4d; border-left: 8px solid #d7040e; border-radius: 16px; padding: 16px 20px; background-color: #ffffff; }
+.politica-card h3 { color: #0b1f4d; margin-bottom: 8px; }
+.politica-card li { margin-bottom: 6px; }
+
+/* 9. Rodapé com operadores */
+.rodape { background-color: #02122f; color: #ffffff; font-size: 15px; border-top: 5px solid #d7040e; }
+.operadores { padding: 40px 20px 10px; max-width: 1000px; margin: 0 auto; }
+.rodape h2 { color: #ffffff; margin: 8px 0 16px; }
+.rodape a { color: #fdc300; margin-right: 20px; }
+.etiqueta { color: #fdc300; letter-spacing: 3px; text-transform: uppercase; font-size: 14px; margin: 22px 0 8px; }
+.logos { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+.rodape .logo-op { width: 130px; height: 100px; background-color: #ffffff; color: #0b1f4d; margin: 0; border-radius: 20px; border-bottom: 5px solid #d7040e; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: bold; font-size: 14px; text-decoration: none; padding: 8px; transition: transform 0.3s; }
+.rodape .logo-op img { height: 84px; width: auto; border-radius: 0; }
+.direitos { text-align: center; padding: 16px; margin-top: 20px; border-top: 1px solid #1c2c5c; font-size: 13px; }
+
+/* 10. Efeitos do rato: :hover, :focus e :active */
+nav a:hover { background-color: #fdc300; color: #0b1f4d; }
+button:hover { background-color: #a30309; }
+button:active { transform: scale(0.95); }
+.botoes button:hover, .botoes button.ativo { background-color: #0b1f4d; color: #ffffff; }
+#companhias .cartao:hover { transform: translateY(-4px); box-shadow: 4px 4px 12px gray; background-color: #0b1f4d; color: #ffffff; }
+tbody tr:hover { background-color: #f3f5fb; }
+.partida:hover { transform: translateY(-4px); }
+button.pesquisar-rota:hover { background: none; text-decoration: underline; }
+button.pesquisar-rota:disabled, button.pesquisar-rota:disabled:hover { color: #999999; cursor: not-allowed; text-decoration: none; }
+button.link:hover { background: none; }
+.mapa .lugar:hover { background-color: #f3f5fb; }
+.campo input:focus, .campo select:focus, .campo textarea:focus { outline: 3px solid #fdc300; }
+.grelha img { transition: transform 0.3s, opacity 0.3s; }
+.grelha img:hover { opacity: 0.8; transform: scale(1.03); }
+.rodape .logo-op:hover { transform: scale(1.08); }
+
+/* 11. Telemóvel */
+@media (max-width: 700px) {
+  .btn-menu { display: block; }
+  nav { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background-color: #0b1f4d; padding: 10px 20px 20px; z-index: 5; gap: 6px; }
+  nav.aberto { display: flex; }
+  .marca img { height: 56px; }
+  .hero h1 { font-size: 34px; }
+  .grelha.duas { grid-template-columns: 1fr; }
+}
